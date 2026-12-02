@@ -18,6 +18,7 @@ class SiteNav extends HTMLElement {
                 <a href="index.html">Início</a>
                 <a href="editor.html">Trabalho 1</a>
                 <a href="prova.html">Trabalho 2</a>
+                <a href="clientes.html">Trabalho 3</a>
 <<<<<<< HEAD
             </nav>
 =======
