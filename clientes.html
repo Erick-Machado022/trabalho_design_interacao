@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Trabalho 3 - CRUD Clientes</title>
+
+    <!-- CSS do projeto -->
+    <link rel="stylesheet" href="CSS/normalize.css">
+    <link rel="stylesheet" href="CSS/variable.css">
+    <link rel="stylesheet" href="CSS/style.css">
+
+    <!-- CSS específico da página de clientes -->
+    <link rel="stylesheet" href="CSS/clientes.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho reutilizável -->
+    <site-header titulo="Interação Web"></site-header>
+
+    <!-- Navegação reutilizável -->
+    <site-nav></site-nav>
+
+    <main class="clientes-container">
+
+        <!-- Introdução da página -->
+        <section class="clientes-intro">
+            <h2>Gerenciamento de Clientes</h2>
+
+            <p>
+                Cadastre, consulte, edite e exclua clientes
+                utilizando a API REST do Supabase.
+            </p>
+        </section>
+
+        <!-- Formulário de cadastro e edição -->
+        <section class="clientes-form-section">
+
+            <h2 id="form-titulo">Cadastrar novo cliente</h2>
+
+            <form id="form-cliente">
+
+                <!-- ID usado internamente quando estivermos editando -->
+                <input type="hidden" id="cliente-id">
+
+                <div class="form-group">
+                    <label for="nome">Nome completo</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite o nome do cliente"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="cliente@email.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+
+                    <input
+                        type="tel"
+                        id="telefone"
+                        name="telefone"
+                        placeholder="(53) 99999-9999"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="empresa">Empresa</label>
+
+                    <input
+                        type="text"
+                        id="empresa"
+                        name="empresa"
+                        placeholder="Nome da empresa"
+                    >
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="btn-salvar">
+                        Cadastrar cliente
+                    </button>
+
+                    <button
+                        type="button"
+                        id="btn-cancelar"
+                        hidden
+                    >
+                        Cancelar edição
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Mensagens de sucesso ou erro -->
+            <p id="mensagem" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- Listagem dos clientes -->
+        <section class="clientes-lista-section">
+
+            <h2>Clientes cadastrados</h2>
+
+            <div class="tabela-container">
+
+                <table id="tabela-clientes">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th>Telefone</th>
+                            <th>Empresa</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-clientes">
+                        <tr>
+                            <td colspan="6">
+                                Carregando clientes...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer reutilizável -->
+    <site-footer></site-footer>
+
+    <!-- JavaScript modular -->
+    <script type="module" src="JS/components.js"></script>
+    <script type="module" src="JS/clientes/clientes.js"></script>
+
+</body>
+
+</html>
