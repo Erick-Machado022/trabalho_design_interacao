@@ -129,7 +129,6 @@ function editarCliente(cliente) {
 }
 
 async function atualizarCliente() {
-
     const id = campoId.value;
 
     const dadosAtualizados = {
@@ -139,7 +138,6 @@ async function atualizarCliente() {
         empresa: campoEmpresa.value.trim() || null
     };
 
-    // Monta a URL com o filtro pelo ID
     const url = new URL(CLIENTES_ENDPOINT);
     url.searchParams.set("id", `eq.${id}`);
 
@@ -168,19 +166,14 @@ async function atualizarCliente() {
         mensagem.style.color = "#00e5ff";
 
         cancelarEdicao();
-
         await carregarClientes();
 
     } catch (erro) {
-    console.error("Erro ao cadastrar:", erro);
+        console.error("Erro ao atualizar:", erro);
 
-    if (erro.message.includes("clientes_email_key")) {
-        mensagem.textContent = "Este e-mail já está cadastrado.";
-    } else {
         mensagem.textContent = erro.message;
+        mensagem.style.color = "#ff6464";
     }
-
-    mensagem.style.color = "#ff6464";
 }
 
 
